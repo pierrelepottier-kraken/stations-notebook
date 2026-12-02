@@ -1,7 +1,14 @@
-# Vélos disponibles dans trois stations
+# Stations Notebook
 
-Le notebook additionne les vélos disponibles dans trois stations fictives. Avec 3, 0 et 7 vélos, la cellule affiche **10**.
+Le notebook additionne les vélos disponibles dans trois stations. Avec 3, 0 et 7 vélos, `sum(bikes_available)` affiche **10**. [Notebook source](main.ipynb)
 
-- Sur une PR, Kraken exécute le notebook avec Papermill et garde `executed.ipynb` dans l’artefact GitHub Actions `notebook`.
-- Après un push sur `main`, Kraken publie l’image et le DAG. Airflow lance le notebook tous les jours à **06 h 20 UTC**.
-- Le notebook exécuté par Airflow se trouve dans le volume Docker du job. Dans Docker Desktop, ouvre **Volumes**, puis `kraken-stations-notebook-output` → **Data** → `executed.ipynb`.
+En CI, nbQA lance Ruff sur le code des cellules. Papermill exécute ensuite le notebook dans un noyau Python. Une cellule en erreur bloque la CI. Ouvre l’artefact `notebook` dans GitHub Actions pour lire `executed.ipynb` avec ses résultats.
+
+## Sortie Airflow
+
+Les DAG tournent à **6 h 20 UTC**. Dans Docker Desktop, ouvre le volume de l’environnement puis **Data → executed.ipynb**.
+
+| DAG | Volume Docker |
+|---|---|
+| `stations-notebook-dev` | `kraken-stations-notebook-dev-output` |
+| `stations-notebook-prod` | `kraken-stations-notebook-output-prod` |
